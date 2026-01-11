@@ -1,0 +1,27 @@
+{
+  "name": "@glosarium/api",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && esbuild src/index.ts --bundle --platform=node --target=node20 --format=esm --outfile=dist/index.js --packages=external",
+    "migrate": "drizzle-kit generate && drizzle-kit migrate"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.6",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.45.1",
+    "hono": "^4.11.2",
+    "mysql2": "^3.16.0"
+  },
+  "devDependencies": {
+    "@glosarium/create-eslint-config": "workspace:^",
+    "@types/node": "^20.11.17",
+    "drizzle-kit": "^0.31.8",
+    "esbuild": "^0.27.2",
+    "tsx": "^4.7.1",
+    "typescript": "^5.8.3"
+  }
+}

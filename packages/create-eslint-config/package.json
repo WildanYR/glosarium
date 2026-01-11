@@ -1,0 +1,13 @@
+{
+  "name": "@glosarium/create-eslint-config",
+  "type": "module",
+  "version": "1.0.0",
+  "exports": {
+    ".": "./create-config.js"
+  },
+  "dependencies": {
+    "@antfu/eslint-config": "^6.7.3",
+    "eslint": "^9.39.2",
+    "eslint-plugin-format": "^1.1.0"
+  }
+}
