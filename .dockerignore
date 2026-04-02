@@ -1,0 +1,12 @@
+.git
+.gitignore
+.codex
+.vscode
+node_modules
+build
+dist
+.env
+.env.*
+Dockerfile*
+docker-compose*.yml
+docker-compose*.yaml

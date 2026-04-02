@@ -1,0 +1,10 @@
+services:
+  glosarium:
+    image: ${GLOSARIUM_IMAGE:-ghcr.io/wildanyr/glosarium:latest}
+    container_name: glosarium
+    restart: unless-stopped
+    ports:
+      - "${PORT:-5000}:5000"
+    environment:
+      PORT: 5000
+      DB_URL: ${DB_URL:?DB_URL is required}

@@ -2,12 +2,12 @@
 import 'dotenv/config'
 import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
+import { existsSync } from 'node:fs'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { SERVER_PORT } from './configs/app.config.js'
 import { apiRoute } from './routes/api.route.js'
-import { fileURLToPath } from 'node:url'
-import { dirname, join, relative } from 'node:path'
+import { join, relative } from 'node:path'
 import { readFile } from 'node:fs/promises'
 
 const app = new Hono()
@@ -24,10 +24,12 @@ app.use('*', async (c, next) => {
 
 app.route('/', apiRoute)
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = dirname(__filename)
-
-const absolutePublicPath = join(__dirname, 'public')
+const staticCandidates = [
+  join(process.cwd(), 'build', 'public'),
+  join(process.cwd(), 'dist', 'public'),
+  join(process.cwd(), 'public'),
+]
+const absolutePublicPath = staticCandidates.find(path => existsSync(path)) ?? staticCandidates[0]
 
 // eslint-disable-next-line node/prefer-global/process
 const staticRoot = relative(process.cwd(), absolutePublicPath)

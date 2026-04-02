@@ -86,7 +86,35 @@ pnpm build
 
 
 2. **Hasil Build:**
-* Output build untuk backend/API + frontend akan tersedia di direktori: `apps/api/dist`
+* Output build gabungan backend/API + frontend akan tersedia di direktori: `build/`
+* Asset frontend/PWA akan berada di `build/public/`
+* Server production API akan berada di `build/index.js`
+
+3. Menjalankan hasil build:
+```bash
+pnpm start
+```
+
+## Docker Production
+
+Image production dibuild dari root `Dockerfile` dan menjalankan output final dari folder `build/`.
+
+Build image:
+```bash
+docker build -t ghcr.io/<namespace>/glosarium:latest .
+```
+
+Menjalankan image dari registry via Compose:
+```bash
+export GLOSARIUM_IMAGE=ghcr.io/wildanyr/glosarium:latest
+export DB_URL="mysql://user:password@host:3306/glosarium"
+docker compose up -d
+```
+
+GitHub Actions akan build dan push image ke GHCR setiap ada push ke branch `main`.
+Tag yang dipublish:
+* `latest`
+* `sha-<commit-sha>`
 
 
 ---

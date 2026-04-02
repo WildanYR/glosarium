@@ -4,7 +4,8 @@
   "description": "Monorepo Glosarium Bahasa Frekuensi",
   "scripts": {
     "dev": "pnpm run -r --parallel --aggregate-output dev",
-    "build": "pnpm run -r build",
+    "build": "pnpm --filter @glosarium/pwa build && pnpm --filter @glosarium/api build && node scripts/prepare-build.mjs",
+    "start": "node build/index.js",
     "migrate": "pnpm run -r migrate",
     "test": "pnpm run -r --parallel test",
     "lint": "pnpm run -r --parallel lint"
